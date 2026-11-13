@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生产与外协 · 小满经营助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="production">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部壳层：所有页面保持一致 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="小满经营助手首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">小满 · 经营助手</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-page="today">今日</a>
+        <a href="overview.html" data-page="overview">概览</a>
+        <a href="money.html" data-page="money">钱线</a>
+        <a href="goods.html" data-page="goods">货线</a>
+        <a href="production.html" data-page="production">生产</a>
+        <a href="inventory.html" data-page="inventory">库存</a>
+        <a href="drawings.html" data-page="drawings">图纸</a>
+        <a href="affairs.html" data-page="affairs">事线</a>
+        <a href="settings.html" data-page="settings">配置</a>
+        <a href="assistant.html" data-page="assistant">问一句</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="topbar-date">2026-11-13 · 周五</span>
+        <span class="avatar" aria-hidden="true">崔</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 页面标题 -->
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">生产与外协 · 工序 / 报工 / 外协全流程</div>
+        <h1 class="display display-sm">哪道工序卡住，卡多久，该谁处理</h1>
+        <p class="page-sub">生产拆到工序层，委外跟到发料、验收、对账、结算；卡点、异常、在岗问题都能直接处置，处置后今日页同步收敛。</p>
+      </div>
+      <div class="page-actions">
+        <span class="scope-badge">P5 已开放 · 生产与外协可处置</span>
+      </div>
+    </div>
+
+    <!-- 全局提问 -->
+    <form class="askbar" role="search">
+      <input type="text" name="q" autocomplete="off" placeholder="问一句：WO-2401 卡在哪？外协的货什么时候回？" aria-label="全局提问">
+      <button class="askbar-submit" type="submit" aria-label="发送">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="ask-chips">
+      <span>试试</span>
+      <a class="ask-chip" href="assistant.html?q=WO-2401 卡在哪">WO-2401 卡在哪</a>
+      <a class="ask-chip" href="assistant.html?q=哪道工序卡住了">哪道工序卡住了</a>
+      <a class="ask-chip" href="assistant.html?q=外协卡在哪">外协卡在哪</a>
+      <a class="ask-chip" href="assistant.html?q=今天良率怎么样">今天良率怎么样</a>
+    </div>
+
+    <!-- 页内场景切换 -->
+    <div class="subnav" id="prodSubnav" style="margin-top:24px">
+      <button class="active" type="button" data-prod-tab="production">生产加工</button>
+      <button type="button" data-prod-tab="outsourcing">委外外协</button>
+    </div>
+
+    <!-- 生产加工：工单 → 工序 → 报工 / 异常 / 工时瓶颈 -->
+    <div id="prodProduction">
+      <div class="metric-strip" id="prodMetrics">
+        <div class="empty">正在读取生产数据…</div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">工序进度</h2>
+            <p class="section-sub">每张工单拆到工序，卡住的工序直接标出时长与责任人；报工和催办都在工序上发起</p>
+          </div>
+          <a class="text-link blue" href="assistant.html?q=哪道工序卡住了">问卡点
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="prod-order-list" id="prodOrders">
+          <div class="empty">正在读取工单工序…</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">异常与良率</h2>
+            <p class="section-sub">异常挂到具体工单与工序，处置后标灰；良率低于预警线的工序会在工序卡上提示</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>异常 / 工单</th>
+                  <th>描述</th>
+                  <th>已卡</th>
+                  <th>责任人</th>
+                  <th>级别</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="prodExceptions">
+                <tr><td colspan="7"><div class="empty">正在读取异常台账…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section content-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">工时与瓶颈</h2>
+              <p class="panel-sub">按负荷排出最该补人的工序</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="bottleneck-list" id="prodBottlenecks">
+              <div class="empty">正在读取瓶颈…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">今日工时与报工</h2>
+              <p class="panel-sub">在岗、计划与已报工时</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="prodLabor"></div>
+            <ul class="report-list" id="prodReports" style="margin-top:16px">
+              <li><div class="cell-sub">正在读取报工记录…</div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 委外外协：外协单全流程 + 外派人员在岗 -->
+    <div id="prodOutsourcing" hidden>
+      <div class="metric-strip" id="osMetrics">
+        <div class="empty">正在读取委外数据…</div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">外协单全流程</h2>
+            <p class="section-sub">发料 → 加工 → 回厂 → 验收 → 对账 → 结算；当前阶段只有一个待办动作</p>
+          </div>
+          <a class="text-link blue" href="assistant.html?q=外协卡在哪">问外协
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="os-order-list" id="osOrders">
+          <div class="empty">正在读取外协单…</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">外派人员</h2>
+            <p class="section-sub">在岗、工时与外派天数；未到岗可直接联系并记录处理结果</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>人员</th>
+                  <th>供应商 / 驻点</th>
+                  <th>任务</th>
+                  <th>在岗</th>
+                  <th>今日工时</th>
+                  <th>已外派</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="osStaff">
+                <tr><td colspan="7"><div class="empty">正在读取外派人员…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 今日处置记录：生产与委外回执汇总 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">今日处置记录</h2>
+          <p class="section-sub">报工、催办、异常、发料、验收、对账与在岗处理都留在这里</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="receipt-list" id="prodReceipts">
+            <div class="empty">正在读取处置记录…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice blue" style="margin-top:24px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <div>P5 已开放：报工登记（L1）、工序催办与异常处置（L2）、外协发料与回厂验收（L2）、对账结算（L3）、外派在岗处理（L2）。全部走提案 → 确认 → 回执，处置后今日页指标与最新动态同步收敛。</div>
+    </div>
+  </main>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

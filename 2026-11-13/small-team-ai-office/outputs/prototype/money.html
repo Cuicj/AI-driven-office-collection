@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>钱线 · 小满经营助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="money">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部壳层：所有页面保持一致 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="小满经营助手首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">小满 · 经营助手</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-page="today">今日</a>
+        <a href="overview.html" data-page="overview">概览</a>
+        <a href="money.html" data-page="money">钱线</a>
+        <a href="goods.html" data-page="goods">货线</a>
+        <a href="production.html" data-page="production">生产</a>
+        <a href="inventory.html" data-page="inventory">库存</a>
+        <a href="drawings.html" data-page="drawings">图纸</a>
+        <a href="affairs.html" data-page="affairs">事线</a>
+        <a href="settings.html" data-page="settings">配置</a>
+        <a href="assistant.html" data-page="assistant">问一句</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="topbar-date">2026-11-13 · 周五</span>
+        <span class="avatar" aria-hidden="true">崔</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 页面标题 -->
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">钱线 · 应收催收</div>
+        <h1 class="display display-sm">该收的钱，今天收</h1>
+        <p class="page-sub">先看逾期，再生成催款提案；发送前由你确认，发送后记录回执。</p>
+      </div>
+      <div class="page-actions">
+        <span class="scope-badge">P1 · 催款闭环已打通</span>
+      </div>
+    </div>
+
+    <!-- 全局提问 -->
+    <form class="askbar" role="search">
+      <input type="text" name="q" autocomplete="off" placeholder="问一句：华东还欠多少？北方回了吗？" aria-label="全局提问">
+      <button class="askbar-submit" type="submit" aria-label="发送">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="ask-chips">
+      <span>试试</span>
+      <a class="ask-chip" href="assistant.html?q=今天要催哪几家">今天要催哪几家</a>
+      <a class="ask-chip" href="assistant.html?q=华东还欠多少">华东还欠多少</a>
+      <a class="ask-chip" href="assistant.html?q=谁超了信用额度">谁超了信用额度</a>
+      <a class="ask-chip" href="assistant.html?q=工资怎么算">工资怎么算</a>
+    </div>
+
+    <!-- 钱线子导航：本期只做应收催收 -->
+    <div class="subnav" id="moneySubnav" style="margin-top:24px">
+      <button class="active" type="button" data-tab="receivable">应收催收</button>
+      <button type="button" data-tab="payable">应付款</button>
+      <button type="button" data-tab="payroll">工资结算</button>
+      <button type="button" data-tab="reconcile">对账</button>
+    </div>
+
+    <!-- 应收催收 -->
+    <div id="moneyReceivable">
+      <div class="metric-strip" id="moneyMetrics">
+        <div class="empty">正在读取钱线数据…</div>
+      </div>
+
+      <section class="section">
+        <div class="notice">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+          <div>口径：应收含税、未收款、不含未开票；逾期按自然日计算。发送前会展示话术、渠道和影响面，只有你确认后才会执行。</div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="filter-bar">
+            <div class="field">
+              <label for="moneyKeyword">关键字</label>
+              <input class="input input-search" id="moneyKeyword" type="text" autocomplete="off" placeholder="客户名 / 联系人 / 编号">
+            </div>
+            <div class="field">
+              <label for="moneyStatus">状态</label>
+              <select class="select" id="moneyStatus">
+                <option value="all">全部客户</option>
+                <option value="overdue">仅逾期</option>
+                <option value="chased">今日已催</option>
+                <option value="normal">无需催</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="moneySort">排序</label>
+              <select class="select" id="moneySort">
+                <option value="overdue">逾期金额</option>
+                <option value="days">逾期天数</option>
+              </select>
+            </div>
+            <div class="filter-spacer"></div>
+            <span class="filter-count" id="moneyCount"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>客户</th>
+                  <th>对接人</th>
+                  <th class="amount">应收（元）</th>
+                  <th class="amount">逾期（元）</th>
+                  <th>逾期</th>
+                  <th>信用</th>
+                  <th>今日状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="moneyTableBody">
+                <tr><td colspan="8"><div class="empty">正在读取…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 规划中的视图 -->
+    <div id="moneyPlanned" hidden>
+      <div class="panel">
+        <div class="empty">
+          <p class="empty-title" id="moneyPlannedTitle">应付款 · P2 开放</p>
+          <p id="moneyPlannedDesc">该视图将在后续版本开放。</p>
+          <p style="margin-top:16px"><a class="text-link" href="assistant.html?q=华东还欠多少">先去问一句</a></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="page-sub" style="margin-top:30px">提示：双击任意客户行可查看详情；催款消息发送后会写入本地回执，刷新页面仍可看到“今日已催”。</p>
+  </main>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

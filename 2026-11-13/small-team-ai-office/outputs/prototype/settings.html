@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配置 · 小满经营助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="settings">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部壳层：所有页面保持一致 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="小满经营助手首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">小满 · 经营助手</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-page="today">今日</a>
+        <a href="overview.html" data-page="overview">概览</a>
+        <a href="money.html" data-page="money">钱线</a>
+        <a href="goods.html" data-page="goods">货线</a>
+        <a href="production.html" data-page="production">生产</a>
+        <a href="inventory.html" data-page="inventory">库存</a>
+        <a href="drawings.html" data-page="drawings">图纸</a>
+        <a href="affairs.html" data-page="affairs">事线</a>
+        <a href="settings.html" data-page="settings">配置</a>
+        <a href="assistant.html" data-page="assistant">问一句</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="topbar-date">2026-11-13 · 周五</span>
+        <span class="avatar" aria-hidden="true">崔</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 页面标题 -->
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">配置 · 按场景改规则</div>
+        <h1 class="display display-sm">每项规则，都对得上具体场景</h1>
+        <p class="page-sub">下面按“钱、事、货、生产与外协、图纸与库存、角色、今日页”分成七个场景。每一项都写清管什么、改了会影响哪些页面，并给出实时试算；保存前会汇总这次改动的完整影响面。</p>
+      </div>
+      <div class="page-actions">
+        <span class="scope-badge" id="configStatusBadge">正在读取配置…</span>
+      </div>
+    </div>
+
+    <!-- 当前生效 vs 默认值 -->
+    <section class="config-overview" aria-label="当前配置概览">
+      <div class="overview-block">
+        <span class="overview-label">当前生效</span>
+        <div class="overview-line" id="currentConfigLine">正在读取…</div>
+        <span class="overview-tag" id="currentDefaultTag">—</span>
+      </div>
+      <div class="overview-block overview-block-default">
+        <span class="overview-label">默认值（P1–P3 口径）</span>
+        <div class="overview-line" id="defaultConfigLine">限额 5.00 万 · 老板 / 管理员 · 跟随客户档案 · 4 个指标</div>
+        <span class="overview-tag">改坏可一键恢复</span>
+      </div>
+    </section>
+
+    <form id="settingsForm" autocomplete="off">
+      <!-- 场景 01：钱线催款 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">01</span>
+          <div>
+            <h2 class="scenario-title">钱线 · 催款怎么发出去</h2>
+            <p class="scenario-sub">影响页面：钱线客户列表与催款提案、问一句里的催款卡、今日页“今日应催”。</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">渠道与话术</h3>
+                <p class="panel-sub">决定消息从哪发、客户收到的是什么</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="dunningChannel">发送渠道
+                  <span class="default-note">默认：跟随客户档案</span>
+                </label>
+                <select class="select" id="dunningChannel">
+                  <option value="follow">跟随客户档案</option>
+                  <option value="wecom">企业微信</option>
+                  <option value="sms">短信</option>
+                  <option value="phone">电话提醒</option>
+                </select>
+                <span class="settings-hint" id="channelHint">按客户档案里的常用渠道发送</span>
+              </div>
+
+              <div class="field" style="margin-top:16px">
+                <label for="dunningTemplate">催款话术
+                  <span class="default-note">默认：P1 原催款模板</span>
+                </label>
+                <textarea class="script-input settings-textarea" id="dunningTemplate" rows="5"></textarea>
+                <span class="settings-hint">可用占位符：{contact} {company} {terms} {receivable} {overdue} {overdueDays} {dueDate}</span>
+              </div>
+
+              <div class="settings-preview">
+                <span class="settings-preview-label">发出去会是这样（样例：华东智造）</span>
+                <p id="scriptPreview"></p>
+                <span class="settings-preview-meta" id="scriptPreviewMeta"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">催款动作</h3>
+                <p class="panel-sub">风险标签与二次确认</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="rule-list" id="moneyActionRules">
+                <div class="empty">正在读取动作配置…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景 02：事线审批 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">02</span>
+          <div>
+            <h2 class="scenario-title">事线 · 单子谁来拍板</h2>
+            <p class="scenario-sub">影响页面：事线待审批列表与审批抽屉、今日页“等你批的事”、问一句里的审批卡。</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">审批限额与超限口径</h3>
+                <p class="panel-sub">决定哪些单会被标记为“需老板确认”</p>
+              </div>
+              <span class="tag tag-amber" id="limitPreview">5.00 万</span>
+            </div>
+            <div class="panel-body">
+              <div class="settings-inline">
+                <div class="field settings-limit-field">
+                  <label for="approvalLimit">单笔审批限额（万元）
+                    <span class="default-note">默认：5 万</span>
+                  </label>
+                  <input class="input" id="approvalLimit" type="number" min="0" step="0.1" value="5">
+                </div>
+                <label class="switch-row" for="bossConfirm">
+                  <input type="checkbox" id="bossConfirm" checked>
+                  <span class="switch" aria-hidden="true"></span>
+                  <span class="switch-copy">
+                    <strong>超限需老板确认 <span class="default-note">默认：开启</span></strong>
+                    <small>关闭后，超限单不再切换按钮文案，也不再拦截非老板角色</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="limit-preview">
+                <div class="limit-preview-head">
+                  <span>按 <strong id="limitValuePreview">5.00 万</strong> 实时试算</span>
+                  <span class="tag" id="limitCount">0 张超限</span>
+                </div>
+                <ul class="limit-order-list" id="limitOrderList"></ul>
+                <div class="limit-button-preview">
+                  <span>审批抽屉主按钮：</span>
+                  <span class="btn-sample" id="normalApproveSample">审批通过</span>
+                  <span class="sample-sep">超限单</span>
+                  <span class="btn-sample tone-amber" id="overApproveSample">通过并请老板确认</span>
+                </div>
+                <p class="settings-hint" id="limitImpactHint"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">审批动作</h3>
+                <p class="panel-sub">通过、驳回、催办的确认方式</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="rule-list" id="approvalActionRules">
+                <div class="empty">正在读取动作配置…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景 03：货线动作 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">03</span>
+          <div>
+            <h2 class="scenario-title">货线 · 缺料、延期、派工怎么处置</h2>
+            <p class="scenario-sub">影响页面：货线三张清单与处置抽屉、今日页三个货线数字、问一句里的货线卡。</p>
+          </div>
+        </div>
+
+        <div class="panel settings-card">
+          <div class="panel-body">
+            <div class="rule-list rule-list-inline" id="goodsActionRules">
+              <div class="empty">正在读取动作配置…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景 04：角色模板 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">04</span>
+          <div>
+            <h2 class="scenario-title">角色 · 谁能动哪些动作</h2>
+            <p class="scenario-sub">影响全部页面：无权限的动作会在点击提案时被拦下，并提示切换角色。</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">当前角色模板</h3>
+                <p class="panel-sub">原型用单角色模拟登录态</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="roleTemplate">角色
+                  <span class="default-note">默认：老板 / 管理员</span>
+                </label>
+                <select class="select" id="roleTemplate">
+                  <option value="boss">老板 / 管理员</option>
+                  <option value="finance">财务负责人</option>
+                  <option value="sales">销售 / 客户经理</option>
+                  <option value="ops">运营 / 生产主管</option>
+                </select>
+              </div>
+              <div class="settings-role" id="rolePreview"></div>
+            </div>
+          </div>
+
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">能力对照表</h3>
+                <p class="panel-sub">✔ 可用，— 点击会被拦下</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="role-matrix" id="roleMatrix"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景 05：今日页 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">05</span>
+          <div>
+            <h2 class="scenario-title">今日页 · 先看哪几个数字</h2>
+            <p class="scenario-sub">只影响今日页指标带，不影响三条主线的数据与处置。</p>
+          </div>
+        </div>
+
+        <div class="panel settings-card">
+          <div class="panel-body">
+            <div class="settings-metrics">
+              <label class="check-row" for="metricReceivable">
+                <input type="checkbox" id="metricReceivable" checked>
+                <span class="check-box" aria-hidden="true"></span>
+                <span><strong>应收余额</strong><small>默认：显示 · 当前 128.60 万</small></span>
+              </label>
+              <label class="check-row" for="metricOverdue">
+                <input type="checkbox" id="metricOverdue" checked>
+                <span class="check-box" aria-hidden="true"></span>
+                <span><strong>逾期金额</strong><small>默认：显示 · 当前 23.58 万</small></span>
+              </label>
+              <label class="check-row" for="metricDueChase">
+                <input type="checkbox" id="metricDueChase" checked>
+                <span class="check-box" aria-hidden="true"></span>
+                <span><strong>今日应催</strong><small>默认：显示 · 剩余 8 家</small></span>
+              </label>
+              <label class="check-row" for="metricCollected">
+                <input type="checkbox" id="metricCollected" checked>
+                <span class="check-box" aria-hidden="true"></span>
+                <span><strong>本周已回款</strong><small>默认：显示 · 18.40 万</small></span>
+              </label>
+            </div>
+
+            <div class="today-preview-wrap">
+              <span class="settings-preview-label">今日页指标带会变成这样</span>
+              <div class="today-preview" id="todayMetricPreview"></div>
+              <p class="settings-hint" id="metricsHint">今日页将显示 4 个指标。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景 06：生产与外协 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">06</span>
+          <div>
+            <h2 class="scenario-title">生产与外协 · 卡点怎么处理</h2>
+            <p class="scenario-sub">影响页面：生产页工序进度、异常与良率、外协单与验收结论、外派人员，以及今日页的生产卡点。</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">生产加工动作</h3>
+                <p class="panel-sub">报工、工序催办、异常处置</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="rule-list" id="prodActionRules">
+                <div class="empty">正在读取动作配置…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">委外外协动作</h3>
+                <p class="panel-sub">发料、回厂验收、对账结算、外派在岗</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="rule-list" id="osActionRules">
+                <div class="empty">正在读取动作配置…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel settings-card" style="margin-top:18px">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">判定参数</h3>
+              <p class="panel-sub">改完立即在下方试算，并直接影响生产页标红与外协验收结论</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="settings-grid">
+              <div class="field">
+                <label for="yieldAlert">生产良率预警线（%）
+                  <span class="default-note">默认：95%</span>
+                </label>
+                <input class="input" id="yieldAlert" type="number" min="0" max="100" step="0.5" value="95" autocomplete="off">
+                <p class="settings-hint">低于这条线的工序会在生产页标红，并计入“低于良率线”。</p>
+              </div>
+              <div class="field">
+                <label for="acceptTolerance">外协验收容许不良率（%）
+                  <span class="default-note">默认：2%</span>
+                </label>
+                <input class="input" id="acceptTolerance" type="number" min="0" max="100" step="0.5" value="2" autocomplete="off">
+                <p class="settings-hint">回厂不良率超过这条线，验收结论变为“建议退回返工”；否则为“可让步接收”。</p>
+              </div>
+            </div>
+            <div class="threshold-preview" id="thresholdPreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 场景 07：图纸与库存 -->
+      <section class="scenario">
+        <div class="scenario-head">
+          <span class="scenario-index">07</span>
+          <div>
+            <h2 class="scenario-title">图纸与库存 · 发放、盘点与对账怎么把关</h2>
+            <p class="scenario-sub">影响页面：图纸页的发放 / 回收抽屉、库存页的盘点与对账、今日页「图纸与库存」卡片，以及问一句里的图纸卡与库存卡。</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">图纸动作</h3>
+                <p class="panel-sub">发放、回收的风险标签与确认方式</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="rule-list" id="docActionRules">
+                <div class="empty">正在读取动作配置…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel settings-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">库存动作</h3>
+                <p class="panel-sub">发起盘点、差异调账、库存对账</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="rule-list" id="invActionRules">
+                <div class="empty">正在读取动作配置…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel settings-card" style="margin-top:18px">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">库存对账判定参数</h3>
+              <p class="panel-sub">超过容许差异就转“需追查”，改完立即在下方按当前批次试算</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="field">
+              <label for="valueTolerance">库存对账容许差异（元）
+                <span class="default-note">默认：1500 元</span>
+              </label>
+              <input class="input" id="valueTolerance" type="number" min="0" step="100" value="1500" autocomplete="off">
+              <p class="settings-hint">库存账由批次现存量乘单位成本实时汇总；与财务账的差额不超过这条线时为“可确认”，超过则标“需追查”。</p>
+            </div>
+            <div class="threshold-preview" id="invThresholdPreview"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 保存前影响面 -->
+      <section class="change-panel" id="changePanel" hidden>
+        <div class="change-head">
+          <strong id="changeTitle">本次改动 0 项</strong>
+          <span id="changePages"></span>
+        </div>
+        <ul class="change-list" id="changeList"></ul>
+      </section>
+
+      <div class="settings-savebar">
+        <span class="metric-hint" id="saveHint">改完点保存，立即生效</span>
+        <button class="btn btn-ghost btn-sm" type="button" id="resetConfigBtn">恢复默认</button>
+        <button class="btn btn-primary btn-sm" type="button" id="saveConfigBtn">保存并生效</button>
+      </div>
+    </form>
+
+    <p class="page-sub" style="margin-top:26px">P6 原型 · 配置保存在本机浏览器，不连接真实系统。生产与委外动作、图纸发放回收、盘点与对账动作、良率预警线、验收容许不良率、库存对账容许差异都可调整；默认值与 P1–P5 一致，改坏后可一键恢复。</p>
+  </main>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事线 · 小满经营助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="affairs">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部壳层：所有页面保持一致 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="小满经营助手首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">小满 · 经营助手</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-page="today">今日</a>
+        <a href="overview.html" data-page="overview">概览</a>
+        <a href="money.html" data-page="money">钱线</a>
+        <a href="goods.html" data-page="goods">货线</a>
+        <a href="production.html" data-page="production">生产</a>
+        <a href="inventory.html" data-page="inventory">库存</a>
+        <a href="drawings.html" data-page="drawings">图纸</a>
+        <a href="affairs.html" data-page="affairs">事线</a>
+        <a href="settings.html" data-page="settings">配置</a>
+        <a href="assistant.html" data-page="assistant">问一句</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="topbar-date">2026-11-13 · 周五</span>
+        <span class="avatar" aria-hidden="true">崔</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 页面标题 -->
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">事线 · 审批 / 建单</div>
+        <h1 class="display display-sm">什么事卡住了</h1>
+        <p class="page-sub">待你审批的单子、卡住的节点都在这里。审批通过、驳回与催办都需你逐单确认，系统不会自动过。</p>
+      </div>
+      <div class="page-actions">
+        <span class="scope-badge">P3 已开放 · 审批与催办</span>
+      </div>
+    </div>
+
+    <!-- 全局提问 -->
+    <form class="askbar" role="search">
+      <input type="text" name="q" autocomplete="off" placeholder="问一句：审批卡在哪？今天要批什么？" aria-label="全局提问">
+      <button class="askbar-submit" type="submit" aria-label="发送">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="ask-chips">
+      <span>试试</span>
+      <a class="ask-chip" href="assistant.html?q=审批卡在哪">审批卡在哪</a>
+      <a class="ask-chip" href="assistant.html?q=今天要批什么">今天要批什么</a>
+      <a class="ask-chip" href="assistant.html?q=哪个审批最急">哪个审批最急</a>
+      <a class="ask-chip" href="assistant.html?q=今天有什么要处理">今天有什么要处理</a>
+    </div>
+
+    <!-- 事线指标 -->
+    <div class="metric-strip mt-24" id="affairsMetrics">
+      <div class="empty">正在读取审批数据…</div>
+    </div>
+
+    <!-- 审批列表与常用动作 -->
+    <section class="section content-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">待我审批</h2>
+            <p class="panel-sub">按等待时间排序，逐单提案后由你确认</p>
+          </div>
+          <a class="text-link" href="assistant.html?q=审批卡在哪">问卡点
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>单号</th>
+                <th>事项</th>
+                <th>提交人</th>
+                <th class="amount">金额（元）</th>
+                <th>已等待</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="affairsTableBody">
+              <tr><td colspan="7"><div class="empty">正在读取…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="side-card">
+          <h3 class="side-title">常用动作</h3>
+          <ul class="side-list">
+            <li><button type="button" data-affairs-action="建采购申请">建采购申请</button></li>
+            <li><button type="button" data-affairs-action="建付款申请">建付款申请</button></li>
+            <li><button type="button" data-affairs-action="发起外派单">发起外派单</button></li>
+            <li><button type="button" data-affairs-action="发起请假">发起请假</button></li>
+          </ul>
+          <p class="side-note" style="margin-top:12px">本期已开放审批与催办；常用建单草稿放在后续迭代。</p>
+        </div>
+
+        <div class="side-card">
+          <h3 class="side-title">审批口径</h3>
+          <p class="side-note">审批层级不超过 3 级；金额超过配置限额需老板确认，可在配置页调整。卡点会说明“卡在哪、等了多久、找谁”。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日处置记录：审批通过、驳回、催办回执汇总 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">今日处置记录</h2>
+          <p class="section-sub">审批结果与催办回执都留在这里</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <ul class="mini-list" id="affairsReceipts">
+            <li><div><div class="mini-main">正在读取…</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice amber" style="margin-top:24px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
+      <div>P3 已开放：审批通过、驳回、催办。三类动作都走提案 → 确认 → 回执，审批类动作必须逐单人工拍板；超限单据按配置页的限额与角色模板要求老板确认。</div>
+    </div>
+  </main>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

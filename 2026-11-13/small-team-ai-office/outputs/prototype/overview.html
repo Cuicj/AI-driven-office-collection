@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>概览 · 小满经营助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="overview">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部壳层：所有页面保持一致 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="小满经营助手首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">小满 · 经营助手</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-page="today">今日</a>
+        <a href="overview.html" data-page="overview">概览</a>
+        <a href="money.html" data-page="money">钱线</a>
+        <a href="goods.html" data-page="goods">货线</a>
+        <a href="production.html" data-page="production">生产</a>
+        <a href="inventory.html" data-page="inventory">库存</a>
+        <a href="drawings.html" data-page="drawings">图纸</a>
+        <a href="affairs.html" data-page="affairs">事线</a>
+        <a href="settings.html" data-page="settings">配置</a>
+        <a href="assistant.html" data-page="assistant">问一句</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="topbar-date">2026-11-13 · 周五</span>
+        <span class="avatar" aria-hidden="true">崔</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 页面标题 -->
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">数据概览 · 五条主线同源汇总</div>
+        <h1 class="display display-sm">一页看清钱、货、质量、事与库存</h1>
+        <p class="page-sub">所有图表直接汇总今日、钱线、货线、生产、事线与库存页的同一份数据；切换时间范围后按记录日期重算，点击图表可下钻到客户、工单、批次或单据。</p>
+      </div>
+      <div class="page-actions">
+        <span class="scope-badge">P7 · 同源聚合</span>
+      </div>
+    </div>
+
+    <!-- 全局提问 -->
+    <form class="askbar" role="search">
+      <input type="text" name="q" autocomplete="off" placeholder="问一句：这个月回款怎么样？哪道工序良率最低？" aria-label="全局提问">
+      <button class="askbar-submit" type="submit" aria-label="发送">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="ask-chips">
+      <span>试试</span>
+      <a class="ask-chip" href="assistant.html?q=今天要催哪几家">今天要催哪几家</a>
+      <a class="ask-chip" href="assistant.html?q=哪个工序卡住了">哪个工序卡住了</a>
+      <a class="ask-chip" href="assistant.html?q=库存账对得上吗">库存账对得上吗</a>
+      <a class="ask-chip" href="assistant.html?q=待审批有几单">待审批有几单</a>
+    </div>
+
+    <!-- 时间范围：所有带日期的记录按窗口重算 -->
+    <div class="ov-range-bar">
+      <div class="segmented" id="ovRange" role="group" aria-label="时间范围">
+        <button type="button" data-range="7d">近 7 天</button>
+        <button class="active" type="button" data-range="30d">近 30 天</button>
+        <button type="button" data-range="q">本季</button>
+      </div>
+      <span class="ov-range-note" id="ovRangeNote">正在读取数据…</span>
+    </div>
+
+    <!-- 顶部时点指标 -->
+    <div class="metric-strip" id="ovMetrics" style="margin-top:18px">
+      <div class="empty">正在汇总各条线指标…</div>
+    </div>
+
+    <!-- 钱线 -->
+    <section class="section" id="ovMoneySection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">钱线</h2>
+          <p class="section-sub">应收、账期与回款，口径与钱线页一致</p>
+        </div>
+        <a class="text-link" href="money.html">去钱线</a>
+      </div>
+      <div class="ov-grid">
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">应收与逾期</h3>
+              <p class="panel-sub">按窗口内最近跟进的客户汇总；点客户看明细</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovMoneyReceivable">
+            <div class="empty">正在读取应收…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">账期分布</h3>
+              <p class="panel-sub">按客户档案里的账期聚合应收；点扇区看客户</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovMoneyTerms">
+            <div class="empty">正在读取账期…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">回款与应收</h3>
+              <p class="panel-sub">本周已回款与应收、逾期余额对比</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovMoneyCollected">
+            <div class="empty">正在读取回款…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 货线 -->
+    <section class="section" id="ovGoodsSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">货线</h2>
+          <p class="section-sub">工单进度、委外阶段与缺料，和货线 / 生产页同源</p>
+        </div>
+        <a class="text-link" href="goods.html">去货线</a>
+      </div>
+      <div class="ov-grid">
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">工单进度</h3>
+              <p class="panel-sub">在制工单完成度；点工单看工序</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovGoodsOrders">
+            <div class="empty">正在读取工单…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">委外阶段</h3>
+              <p class="panel-sub">按发料、加工、回厂、验收、对账、结算分布</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovGoodsStages">
+            <div class="empty">正在读取外协单…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">缺料</h3>
+              <p class="panel-sub">未处置缺口；点物料看受影响工单</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovGoodsShortages">
+            <div class="empty">正在读取缺料…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 质量 -->
+    <section class="section" id="ovQualitySection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">质量</h2>
+          <p class="section-sub">按工序报工数量加权的良率与不良率，归属生产口径</p>
+        </div>
+        <a class="text-link" href="production.html">去生产</a>
+      </div>
+      <div class="ov-grid">
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">工序良率</h3>
+              <p class="panel-sub">低于配置页预警线的工序标红</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovQualityYield">
+            <div class="empty">正在读取良率…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">工序不良率</h3>
+              <p class="panel-sub">不良数 ÷ 报工样本；点工序看样本明细</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovQualityBad">
+            <div class="empty">正在读取不良率…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 事线 -->
+    <section class="section" id="ovAffairsSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">事线</h2>
+          <p class="section-sub">审批量与处理时长，和事线页待办同源</p>
+        </div>
+        <a class="text-link" href="affairs.html">去事线</a>
+      </div>
+      <div class="ov-grid">
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">审批量</h3>
+              <p class="panel-sub">当前待办按类型分布；点类型看单据</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovAffairsVolume">
+            <div class="empty">正在读取审批…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">处理时长</h3>
+              <p class="panel-sub">按当前等待时长分档；点档位看单据</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovAffairsAge">
+            <div class="empty">正在读取时长…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 库存 -->
+    <section class="section" id="ovInventorySection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">库存</h2>
+          <p class="section-sub">库值、周转与盘点差异，和库存台账同一份快照</p>
+        </div>
+        <a class="text-link" href="inventory.html">去库存</a>
+      </div>
+      <div class="ov-grid">
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">库值构成</h3>
+              <p class="panel-sub">按物料汇总现存量 × 单位成本；点物料看批次</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovInvValue">
+            <div class="empty">正在读取库值…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">出库与周转</h3>
+              <p class="panel-sub">窗口内出库金额分桶；点桶看流水</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovInvTurnover">
+            <div class="empty">正在读取流水…</div>
+          </div>
+        </div>
+
+        <div class="panel ov-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">盘点差异</h3>
+              <p class="panel-sub">窗口内盘点单差异；点单据看账面与实盘</p>
+            </div>
+          </div>
+          <div class="panel-body" id="ovInvStocktake">
+            <div class="empty">正在读取盘点…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 口径说明 -->
+    <div class="notice blue" style="margin-top:28px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <div>
+        同源说明：本页不维护独立样例，图表由客户档案、生产工单、外协单、报工、审批、库存批次与流水实时聚合。
+        带日期的记录按所选窗口过滤；应收余额、库值等时点指标展示当前值。
+        回款目前只有今日页的「本周已回款」口径，没有逐笔收款流水，因此不另造趋势。
+      </div>
+    </div>
+  </main>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

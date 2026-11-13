@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>货线 · 小满经营助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="goods">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 顶部壳层：所有页面保持一致 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="小满经营助手首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">小满 · 经营助手</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html" data-page="today">今日</a>
+        <a href="overview.html" data-page="overview">概览</a>
+        <a href="money.html" data-page="money">钱线</a>
+        <a href="goods.html" data-page="goods">货线</a>
+        <a href="production.html" data-page="production">生产</a>
+        <a href="inventory.html" data-page="inventory">库存</a>
+        <a href="drawings.html" data-page="drawings">图纸</a>
+        <a href="affairs.html" data-page="affairs">事线</a>
+        <a href="settings.html" data-page="settings">配置</a>
+        <a href="assistant.html" data-page="assistant">问一句</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="topbar-date">2026-11-13 · 周五</span>
+        <span class="avatar" aria-hidden="true">崔</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 页面标题 -->
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">货线 · 库存 / 工单 / 外派</div>
+        <h1 class="display display-sm">货在哪，能不能交</h1>
+        <p class="page-sub">缺料、延期、待派工都可直接处置：先看提案，确认后执行，回执会留在这里。</p>
+      </div>
+      <div class="page-actions">
+        <span class="scope-badge">P2 已开放 · 三类事项可处置</span>
+      </div>
+    </div>
+
+    <!-- 全局提问 -->
+    <form class="askbar" role="search">
+      <input type="text" name="q" autocomplete="off" placeholder="问一句：库存还够吗？WO-2407 为什么延期？" aria-label="全局提问">
+      <button class="askbar-submit" type="submit" aria-label="发送">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="ask-chips">
+      <span>试试</span>
+      <a class="ask-chip" href="assistant.html?q=库存还够吗">库存还够吗</a>
+      <a class="ask-chip" href="assistant.html?q=WO-2407 为什么延期">WO-2407 为什么延期</a>
+      <a class="ask-chip" href="assistant.html?q=有多少待派工">有多少待派工</a>
+      <a class="ask-chip" href="assistant.html?q=不锈钢板还够吗">不锈钢板还够吗</a>
+    </div>
+
+    <!-- 货线指标 -->
+    <div class="metric-strip mt-24" id="goodsMetrics">
+      <div class="empty">正在读取货线数据…</div>
+    </div>
+
+    <!-- 缺料与待派工 -->
+    <section class="section content-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">缺料预警</h2>
+            <p class="panel-sub">低于安全库存的物料，可直接生成采购申请草稿</p>
+          </div>
+          <a class="text-link blue" href="assistant.html?q=库存还够吗">问库存
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>物料</th>
+                <th class="num">可用</th>
+                <th class="num">安全库存</th>
+                <th class="num">缺口</th>
+                <th>影响工单</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="goodsShortages">
+              <tr><td colspan="7"><div class="empty">正在读取…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">待派工</h2>
+            <p class="panel-sub">确认后即生成派工回执</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <ul class="mini-list" id="goodsDispatch">
+            <li><div class="mini-main">正在读取…</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 延期工单 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">延期工单</h2>
+          <p class="section-sub">给客户一个明确交期，发送前可改话术</p>
+        </div>
+        <a class="text-link blue" href="assistant.html?q=WO-2407 为什么延期">问原因
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>工单</th>
+                <th>客户</th>
+                <th>计划交付</th>
+                <th class="num">延期</th>
+                <th>卡点</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="goodsDelayed">
+              <tr><td colspan="7"><div class="empty">正在读取…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 库存快照 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">库存快照</h2>
+          <p class="section-sub">现存量与安全库存对比</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>物料</th>
+                <th class="num">可用</th>
+                <th class="num">安全库存</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="goodsInventory">
+              <tr><td colspan="4"><div class="empty">正在读取…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日处置记录：三类动作的回执汇总 -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">今日处置记录</h2>
+          <p class="section-sub">采购草稿、交期说明、派工回执都留在这里</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <ul class="mini-list" id="goodsReceipts">
+            <li><div><div class="mini-main">正在读取…</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice blue" style="margin-top:24px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <div>P2 已开放：采购申请草稿（L1）、交期说明（L2）、确认派工（L2）。三类动作都走提案 → 确认 → 回执，处置后今日页指标同步收敛。</div>
+    </div>
+  </main>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
